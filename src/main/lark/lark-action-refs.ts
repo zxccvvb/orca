@@ -145,7 +145,7 @@ export function resolveLarkCardMentions(
 
 /** Strips any trailing "Nothing sent/changed/deleted." before appending a partial-delivery note. */
 export function stripNothingSent(message: string): string {
-  return message.replace(/\s*Nothing (?:sent|changed|deleted)\.?/gi, '').trim()
+  return message.replace(/(?:^|\s)Nothing (?:sent|changed|deleted)\.?\s*$/i, '').trim()
 }
 
 const NOT_IN_CHAT_CODES = new Set([230002, 230027])
@@ -220,7 +220,7 @@ export function mapLarkActionError(
       return {
         ok: false,
         refusal: 'rate_limited',
-        message: `Feishu / Lark rate-limited this request.${nothingDone}${wait}`
+        message: `Feishu / Lark rate-limited this request.${wait}${nothingDone}`
       }
     }
     if (isLarkAuthError(error)) {
