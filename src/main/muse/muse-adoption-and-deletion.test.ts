@@ -13,6 +13,7 @@ import {
   type AppEnvironment
 } from '#shared/app-lifecycle/app-environment'
 import { managedDataAccountResumeEnv } from '#shared/agent-launch/environment/managed-data-account-resume'
+import { isAgentSessionProviderHandleLink } from '#shared/agent-session/lifecycle/provider-handles/agent-session-provider-handle'
 import type { ProviderRateLimits } from '#shared/agent-usage/rate-limits/rate-limit-types'
 import { deleteAiVaultSessionFile } from '../ai-vault/deletion/session-delete'
 import { validateAiVaultSessionDeleteTarget } from '../ai-vault/deletion/session-delete-target'
@@ -258,7 +259,7 @@ describe('Muse AI Vault adoption, deletion, and handle replacement', () => {
     }
     const fallback = buildMuseSessionOpenResult({
       sessionId: '019d8a10-0000-7000-8000-000000000002',
-      viewCursor: 'cur-1',
+      viewCursor: '',
       newConversation: true,
       previous,
       resumeSessionId: SESSION_ID,
@@ -269,6 +270,7 @@ describe('Muse AI Vault adoption, deletion, and handle replacement', () => {
       linkId: 'link-2',
       transport: 'muse-msp'
     })
+    expect(isAgentSessionProviderHandleLink(fallback.link)).toBe(true)
     expect(fallback.link.origin).toBe('created')
     expect(fallback.link.replaces?.reason).toBe('restore-failed')
 

@@ -427,7 +427,7 @@ export function buildMuseSessionOpenResult(input: {
       transport: input.transport,
       agent: 'muse',
       nativeId: input.sessionId,
-      resumeCursor: input.viewCursor
+      ...(input.viewCursor ? { resumeCursor: input.viewCursor } : {})
     },
     origin: input.newConversation ? 'created' : 'resumed',
     mintedAtFence: input.fence,
